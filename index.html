@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VibeGuide AI - Aesthetic Travels</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <div class="logo" onclick="showPage('dashboard')">VibeGuide AI</div>
+        <nav>
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('planner')">Planner</a>
+            <a onclick="showPage('dashboard')">Dashboard</a>
+            <a onclick="showPage('login')" class="auth-link">Login/Sign-up</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="dashboard" class="page active">
+            <div class="profile-card">
+                <img src="photo5.webp" alt="Profile" class="avatar-img">
+                <h2>Mandira Paul</h2>
+    
+                
+            </div>
+            <div class="dashboard-grid">
+                <div class="dash-item" onclick="showPage('home')">
+                    <h3>My Favorites & Saved Locations</h3>
+                    <div class="place-card">
+                        <img src="photo3.jpg" alt="Hatirjheel" class="place-img">
+                        <p class="place-name">Hatirjheel</p>
+                    </div>
+                    <div class="place-card">
+                        <img src="photo4.webp" alt="Panam City" class="place-img">
+                        <p class="place-name">Panam City</p>
+                    </div>
+                    
+                </div>
+                <div class="dash-item" onclick="showPage('planner')">
+                    <h3>My Trip History</h3>
+                    <p>Last: "Rainy Vibe" (৳2100)</p>
+                    <div class="itinerary-list">
+                    <div class="itinerary-item"><strong>08:30 AM</strong> - Starting from Home</div>
+                    <div class="itinerary-item"><strong>10:00 AM</strong> - Crimson Cup (Coffee)</div>
+                    <div class="itinerary-item"><strong>11:40 AM</strong> - Bengal Shilpalay</div>
+                    <div class="itinerary-item"><strong>02:30 PM</strong> - Sultan's Dine, Dhanmondi</div>
+                    <div class="itinerary-item"><strong>05:00 PM</strong> - Back to Home</div>
+                </div>
+                </div>
+                <div class="dash-item">
+                    <h3>User Uploaded Places</h3>
+                    <div class="photo-container">
+                        <img src="photo1.jpg" alt="Romna park">
+                        <img src="photo2.jpg" alt="Shadarghat">
+                        
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="login" class="page">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <h2>Join VibeGuide AI</h2>
+                    <p>Create an account to save your vibes</p>
+                    <input type="text" placeholder="Full Name">
+                    <input type="email" placeholder="Email Address">
+                    <input type="password" placeholder="Password">
+                    <button class="btn-primary" onclick="showPage('dashboard')">Sign Up</button>
+                    <p>Already have an account? <a href="#" onclick="alert('Login logic here')">Login</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="home" class="page">
+            <div class="hero">
+                <h1>Dhaka</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Tell us your vibe... (e.g. cozy cafe)">
+                    
+                    <button>🔍</button>
+                </div>
+            </div>
+            <div class="home-layout">
+                <div class="places-section">
+                    <h3>Aesthetic Spots Near You</h3>
+                    <div class="spot-card" onclick="openLocationDive('Crimson Cup', '9.2', 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=600', 'Cozy | Rainy Vibe', 'Soft lighting, photogenic, jazz music, and perfect window seats for rain.')">
+                        <span class="score-badge">AI Score: 9.5</span>
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=400">
+                        <div class="spot-info">
+                            <h4>Crimson Cup - Dhanmondi 32</h4>
+                            <p>📍 2.5 km away | 15 mins</p>
+                        </div>
+                    </div>
+                    <div class="spot-card" onclick="showPage('planner')">
+                        <span class="score-badge">AI: 8.7</span>
+                        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?w=400" alt="Metro Cuisine">
+                        <div class="spot-desc">
+                            <h4>Metro Cuisine</h4>
+                            <p>📍 1.8 km away | 10 mins</p>
+                        </div>
+                    </div>
+
+                    <div class="spot-card" onclick="showPage('planner')">
+                        <span class="score-badge">AI: 9.2</span>
+                        <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=400" alt="Golden Cafe">
+                        <div class="spot-desc">
+                            <h4>Golden Cafe</h4>
+                            <p>📍 3.1 km away | 20 mins</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                <div class="map-view">
+                    <div class="map-placeholder">Interactive Map View</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="location-dive" class="page">
+            <div class="dive-container">
+                <button class="back-btn" onclick="showPage('home')">← Back to Explore</button>
+                <div class="dive-header">
+                    <img id="dive-img" src="" alt="Spot Image">
+                    <h2 id="dive-title"></h2>
+                    <span id="dive-score-badge" class="score-badge"></span>
+                </div>
+                <br>
+                <br>
+                <div class="dive-details">  
+                    <p><strong id="dive-vibe-type"></strong></p>
+                    <p id="dive-analysis-text"></p>
+                    <div class="dive-actions">
+                        <br>
+                    <div class="gallery-section">
+                        <h3 class="gallery-title">Gallery</h3> <div class="gallery-grid">
+                            <img src="photo9.jpg" alt="Interior">
+                            <img src="photo7.jpg" alt="Coffee">
+                            <img src="photo8.png" alt="View">
+                            <img src="photo6.jpg" alt="View">
+                            <img src="photo10.webp" alt="View">
+                            <img src="photo11.jpg" alt="View">
+                        </div>
+                    </div>
+                        <button class="btn-primary" onclick="showPage('planner')">Add to Itinerary</button>
+                        <button class="btn-secondary">Save to Favorites</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="planner" class="page">
+            <h2>Your Master Itinerary</h2>
+            <div class="planner-grid">
+                <div class="itinerary-list">
+                    <div class="itinerary-item"><strong>08:30 AM</strong> - Starting from Home</div>
+                    <div class="itinerary-item"><strong>10:00 AM</strong> - Crimson Cup (Coffee)</div>
+                    <div class="itinerary-item"><strong>11:40 AM</strong> - Bengal Shilpalay</div>
+                    <div class="itinerary-item"><strong>02:30 PM</strong> - Sultan's Dine, Dhanmondi</div>
+                    <div class="itinerary-item"><strong>05:00 PM</strong> - Back to Home</div>
+                </div>
+                <div class="summary-panel">
+                    <div class="ai-insight">☁️ Weather: Rainy Day Forecast</div>
+                    <div class="ai-insight">🛺 Transport: CNG Recommended</div>
+                    <div class="ai-insight">✨ Vibe Match: 95%</div>
+                    <div class="budget-card">
+                        <h3>Estimated Budget</h3>
+                        <p>Transport: ৳650 | Dining: ৳1400</p>
+                        <hr>
+                        <h4>Total: ৳2100</h4>
+                        <button class="btn-primary" onclick="alert('Trip Saved!')">Save Trip</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
